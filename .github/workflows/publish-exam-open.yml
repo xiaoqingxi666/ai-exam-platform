@@ -2,12 +2,12 @@ name: Publish exam-open
 on:
   push:
     branches: [main]
-    paths: [exam-open.zip]
+    paths: ['.github/workflows/publish-exam-open.yml']
 permissions:
   contents: write
 jobs:
   release:
-    if: github.repository == 'xiaoqingxi666/ai-exam-platform' && github.event.before == 'dd5968f258a84e6114107cbc72f84b39caa77b59'
+    if: github.repository == 'xiaoqingxi666/ai-exam-platform' && github.event.before == 'cbb01734b3a54036ac551872f866b753036769fa'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -23,7 +23,7 @@ jobs:
           gh api "$release" > current.json
           jq -e '.tag_name == "initial-open-source" and .updated_at == "2026-12-29T16:02:11Z" and
             any(.assets[]; .id == 966044289 and .name == "exam-open-source-no-document.zip" and .digest == "sha256:b41aac38fd530380c34275c986f1d088b75ec54ebacef9032d725efa68af4f11")' current.json
-          gh api -H 'Accept: application/vnd.github.raw+json' "$api/contents/exam-open.zip?ref=$GITHUB_SHA" > exam-open.zip
+          gh api "$api/git/blobs/3657233fd27abb14ab3942e8c35044f45c9a1f5f" --jq '.content' | base64 --decode > exam-open.zip
           echo "$EXPECTED  exam-open.zip" | sha256sum -c -
           gh release upload initial-open-source exam-open.zip --repo "$GITHUB_REPOSITORY"
           gh api "$release" | jq -e --arg digest "sha256:$EXPECTED" 'any(.assets[]; .name == "exam-open.zip" and .state == "uploaded" and .digest == $digest)'
