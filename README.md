@@ -1,5 +1,7 @@
 # AI 全流程智能在线考试平台
 
+[下载 exam-open.zip](https://github.com/xiaoqingxi666/ai-exam-platform/releases/download/initial-open-source/exam-open.zip) · [查看发布说明](https://github.com/xiaoqingxi666/ai-exam-platform/releases/tag/initial-open-source)
+
 一个面向管理员、教师和学生的在线考试平台，围绕题库、组卷、考试、阅卷与成绩分析组织业务流程，并提供 AI 辅助功能。
 
 ## 项目介绍
@@ -38,7 +40,7 @@
 
 ## 获取与运行
 
-[下载 exam-open.zip](https://github.com/xiaoqingxi666/ai-exam-platform/raw/refs/heads/main/exam-open.zip)，解压后按包内的 README.md 配置和启动。
+[下载 exam-open.zip](https://github.com/xiaoqingxi666/ai-exam-platform/releases/download/initial-open-source/exam-open.zip)，解压后按包内的 README.md 配置和启动。
 
 本次更新修复了 Windows PowerShell 5.1 对 Node.js 版本的误判。已发布试卷引用的题目无法单独或批量删除，删除关联草稿前仍需明确确认。
 
