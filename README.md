@@ -38,8 +38,12 @@
 
 ## 获取与运行
 
-本仓库展示项目介绍与运行截图。完整源码请前往仓库的 Releases 页面下载 `exam-open-source-no-document.zip` 并解压。
+[下载 exam-open.zip](https://github.com/xiaoqingxi666/ai-exam-platform/raw/refs/heads/main/exam-open.zip)，解压后按包内的 README.md 配置和启动。
 
-截图为旧界面，可能显示已移除的表格与 PDF 入口；请以新附件为准。
+本次更新修复了 Windows PowerShell 5.1 对 Node.js 版本的误判。已发布试卷引用的题目无法单独或批量删除，删除关联草稿前仍需明确确认。
+
+SHA-256 `9936e124bbadcaccd9004e3e660a1c19cc171d99944e04833ad7f38f1f69e271`
+
+截图为旧界面，可能显示已移除的表格与 PDF 入口；请以 exam-open 版本为准。
 
 准备 JDK 17、Maven、Node.js、MySQL 和 Redis 等环境，按照源码包内的 README 配置环境变量、数据库及服务，再启动前后端。AI 功能需要按源码说明配置相应的模型服务；请勿将密钥提交到公开仓库。

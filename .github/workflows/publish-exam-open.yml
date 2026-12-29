@@ -1,0 +1,34 @@
+name: Publish exam-open
+on:
+  push:
+    branches: [main]
+    paths: [exam-open.zip]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'xiaoqingxi666/ai-exam-platform' && github.event.before == 'dd5968f258a84e6114107cbc72f84b39caa77b59'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Publish the verified package to the existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: 9936e124bbadcaccd9004e3e660a1c19cc171d99944e04833ad7f38f1f69e271
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          release="$api/releases/490366133"
+          gh api "$release" > current.json
+          jq -e '.tag_name == "initial-open-source" and .updated_at == "2026-12-29T16:02:11Z" and
+            any(.assets[]; .id == 966044289 and .name == "exam-open-source-no-document.zip" and .digest == "sha256:b41aac38fd530380c34275c986f1d088b75ec54ebacef9032d725efa68af4f11")' current.json
+          gh api -H 'Accept: application/vnd.github.raw+json' "$api/contents/exam-open.zip?ref=$GITHUB_SHA" > exam-open.zip
+          echo "$EXPECTED  exam-open.zip" | sha256sum -c -
+          gh release upload initial-open-source exam-open.zip --repo "$GITHUB_REPOSITORY"
+          gh api "$release" | jq -e --arg digest "sha256:$EXPECTED" 'any(.assets[]; .name == "exam-open.zip" and .state == "uploaded" and .digest == $digest)'
+          jq -r '.body' current.json | sed 's/exam-open-source-no-document\.zip/exam-open.zip/g' > notes.md
+          printf '\n本次更新修复 Windows PowerShell 5.1 的 Node.js 版本检测，并禁止单独或批量删除已发布试卷引用的题目。\n\nSHA-256 `%s`\n' "$EXPECTED" >> notes.md
+          gh release edit initial-open-source --repo "$GITHUB_REPOSITORY" --title exam-open --notes-file notes.md
+          gh api "$api/releases/assets/966044289" | jq -e '.name == "exam-open-source-no-document.zip" and .digest == "sha256:b41aac38fd530380c34275c986f1d088b75ec54ebacef9032d725efa68af4f11"'
+          gh api --method DELETE "$api/releases/assets/966044289"
